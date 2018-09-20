@@ -30,6 +30,9 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 TARGET_KERNEL_CONFIG := tone_dora_defconfig
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/7464900.sdhci
 TARGET_KERNEL_CLANG_VERSION := r450784d
+# Legacy native and compat prefixes are also needed by headers_install.
+KERNEL_CROSS_COMPILE := CROSS_COMPILE=aarch64-linux-gnu-
+KERNEL_CROSS_COMPILE += CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
 # Partitions
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
