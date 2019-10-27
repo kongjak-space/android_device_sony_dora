@@ -1,0 +1,218 @@
+{
+    "Comment": "Dora read-only temperature reporting. Only virtual sensors are monitored; physical sensors have no trip programming. No cooling-device or Power HAL controls: Sony thermanager remains the mitigation owner. Sensor groups, scales and thresholds come from the shipped Dora policy and kernel sensor ABI.",
+    "Sensors": [
+        {
+            "Name": "tsens_tz_sensor4",
+            "Type": "CPU",
+            "Multiplier": 0.1,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "tsens_tz_sensor6",
+            "Type": "CPU",
+            "Multiplier": 0.1,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "tsens_tz_sensor9",
+            "Type": "CPU",
+            "Multiplier": 0.1,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "tsens_tz_sensor11",
+            "Type": "CPU",
+            "Multiplier": 0.1,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "bms",
+            "Type": "BATTERY",
+            "Multiplier": 0.001,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "emmc_therm",
+            "Type": "UNKNOWN",
+            "Multiplier": 0.1,
+            "Hidden": true,
+            "Monitor": false,
+            "SendPowerHint": false,
+            "VirtualSensor": false,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "cluster-0-temp",
+            "Type": "CPU",
+            "VirtualSensor": true,
+            "Combination": [
+                "tsens_tz_sensor4",
+                "tsens_tz_sensor6"
+            ],
+            "Coefficient": [
+                1,
+                1
+            ],
+            "Formula": "MAXIMUM",
+            "Multiplier": 0.1,
+            "HotThreshold": [
+                "NaN",
+                "NaN",
+                "NaN",
+                75,
+                "NaN",
+                "NaN",
+                90
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                5
+            ],
+            "VrThreshold": "NaN",
+            "Monitor": true,
+            "SendPowerHint": false,
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "cluster-1-temp",
+            "Type": "CPU",
+            "VirtualSensor": true,
+            "Combination": [
+                "tsens_tz_sensor9",
+                "tsens_tz_sensor11"
+            ],
+            "Coefficient": [
+                1,
+                1
+            ],
+            "Formula": "MAXIMUM",
+            "Multiplier": 0.1,
+            "HotThreshold": [
+                "NaN",
+                "NaN",
+                "NaN",
+                75,
+                "NaN",
+                "NaN",
+                "NaN"
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                7,
+                0,
+                0,
+                0
+            ],
+            "VrThreshold": "NaN",
+            "Monitor": true,
+            "SendPowerHint": false,
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "battery-temp",
+            "Type": "BATTERY",
+            "VirtualSensor": true,
+            "Combination": [
+                "bms"
+            ],
+            "Coefficient": [
+                1
+            ],
+            "Formula": "MAXIMUM",
+            "Multiplier": 0.001,
+            "HotThreshold": [
+                "NaN",
+                "NaN",
+                "NaN",
+                "NaN",
+                "NaN",
+                "NaN",
+                67
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4
+            ],
+            "VrThreshold": "NaN",
+            "Monitor": true,
+            "SendPowerHint": false,
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "TimeResolution": 0
+        },
+        {
+            "Name": "emmc-temp",
+            "Type": "UNKNOWN",
+            "VirtualSensor": true,
+            "Combination": [
+                "emmc_therm"
+            ],
+            "Coefficient": [
+                1
+            ],
+            "Formula": "MAXIMUM",
+            "Multiplier": 0.1,
+            "HotThreshold": [
+                "NaN",
+                "NaN",
+                "NaN",
+                47.7,
+                "NaN",
+                "NaN",
+                74
+            ],
+            "HotHysteresis": [
+                0,
+                0,
+                0,
+                2.7,
+                0,
+                0,
+                11
+            ],
+            "VrThreshold": "NaN",
+            "Monitor": true,
+            "SendPowerHint": false,
+            "PollingDelay": 1000,
+            "PassiveDelay": 1000,
+            "TimeResolution": 0
+        }
+    ],
+    "CoolingDevices": []
+}
