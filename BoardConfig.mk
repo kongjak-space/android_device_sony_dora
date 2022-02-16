@@ -28,6 +28,7 @@ TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Kernel
 TARGET_KERNEL_CONFIG := tone_dora_defconfig
+BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/7464900.sdhci
 TARGET_KERNEL_CLANG_VERSION := r450784d
 
 # Partitions
