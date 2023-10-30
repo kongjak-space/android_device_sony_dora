@@ -27,6 +27,7 @@ DEVICE_PACKAGE_OVERLAYS += \
 $(call inherit-product, device/sony/tone-common/tone.mk)
 
 PRODUCT_SHIPPING_API_LEVEL := 23
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
 
 # Camera Configuration
 PRODUCT_COPY_FILES += \
