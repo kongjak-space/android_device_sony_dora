@@ -25,6 +25,9 @@ $(call inherit-product, device/sony/dora/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# Kernel
+PRODUCT_ENABLE_UFFD_GC := false
+
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_dora
 PRODUCT_DEVICE := dora
