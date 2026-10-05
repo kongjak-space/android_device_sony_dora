@@ -25,6 +25,8 @@ $(call inherit-product, device/sony/dora/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+PRODUCT_SOURCE_ROOT_DIRS += -device/huawei/angler
+
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := false
 
