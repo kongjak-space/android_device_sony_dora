@@ -17,6 +17,6 @@ PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_dora.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_dora-user \
-    lineage_dora-userdebug \
-    lineage_dora-eng
+    lineage_dora-cp2a-user \
+    lineage_dora-cp2a-userdebug \
+    lineage_dora-cp2a-eng
