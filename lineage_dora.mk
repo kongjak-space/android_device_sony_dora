@@ -25,10 +25,24 @@ $(call inherit-product, device/sony/dora/device.mk)
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-PRODUCT_SOURCE_ROOT_DIRS += -device/huawei/angler
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -device/huawei/angler \
+    -vendor/huawei/angler
+
+# Tone supplies its real legacy power HAL without the shared modern provider.
+PRODUCT_SOURCE_ROOT_DIRS += -vendor/qcom/opensource/power
+
+# Keep Qualcomm HAL support, but select the Broadcom WLAN config producer.
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/qcom-caf/wlan/qcwcn/config
+
+# Use Tone's history-preserving legacy vibrator provider and contract fixes.
+PRODUCT_SOURCE_ROOT_DIRS += -hardware/lineage/interfaces/vibrator/aidl-legacy
 
 # Kernel
 PRODUCT_ENABLE_UFFD_GC := false
+
+# Select original Lineage BPF paths for the genuine backported kernel APIs.
+PRODUCT_PRODUCT_PROPERTIES += ro.bpf.kver_override=5.10.0
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_NAME := lineage_dora
