@@ -84,12 +84,19 @@
     <resource name="wsatz.12" type="tz">/sys/class/thermal/thermal_zone40</resource>
     <resource name="wsatz.12" type="tz">/sys/class/thermal/thermal_zone40</resource>
 
-    <!-- generic cpufreq -->
-    <resource name="msm_performance" type="sysfs">/sys/module/msm_performance/parameters/cpu_max_freq</resource>
-
-    <!-- cpu clusters -->
-    <resource name="cluster-0-max-clk" type="sysfs">/sys/module/msm_performance/parameters/cpu_max_freq</resource>
-    <resource name="cluster-1-max-clk" type="sysfs">/sys/module/msm_performance/parameters/cpu_max_freq</resource>
+    <!-- Independent per-CPU cooling votes survive policy leader changes. -->
+    <resource name="cpu-0-cooling" type="sysfs">/sys/class/thermal/cooling_device0/cur_state</resource>
+    <resource name="cpu-1-cooling" type="sysfs">/sys/class/thermal/cooling_device1/cur_state</resource>
+    <resource name="cpu-2-cooling" type="sysfs">/sys/class/thermal/cooling_device2/cur_state</resource>
+    <resource name="cpu-3-cooling" type="sysfs">/sys/class/thermal/cooling_device3/cur_state</resource>
+    <resource name="cluster-0-max-clk" type="union">
+        <resource name="cpu-0-cooling" />
+        <resource name="cpu-1-cooling" />
+    </resource>
+    <resource name="cluster-1-max-clk" type="union">
+        <resource name="cpu-2-cooling" />
+        <resource name="cpu-3-cooling" />
+    </resource>
 
     <!-- adreno -->
     <resource name="adreno-max-clk" type="sysfs">/sys/class/kgsl/kgsl-3d0/max_gpuclk</resource>
@@ -128,28 +135,28 @@
 
     <!-- cluster 0 clocks -->
     <control name="cluster-0-clk">
-    <mitigation level="off"><value resource="cluster-0-max-clk">0:4294967295</value></mitigation>
-    <mitigation level="1"><value resource="cluster-0-max-clk">0:1478400</value></mitigation>
-    <mitigation level="2"><value resource="cluster-0-max-clk">0:1324800</value></mitigation>
-    <mitigation level="3"><value resource="cluster-0-max-clk">0:1113600</value></mitigation>
-    <mitigation level="4"><value resource="cluster-0-max-clk">0:1036800</value></mitigation>
-    <mitigation level="5"><value resource="cluster-0-max-clk">0:844800</value></mitigation>
-    <mitigation level="6"><value resource="cluster-0-max-clk">0:729600</value></mitigation>
-    <mitigation level="7"><value resource="cluster-0-max-clk">0:422400</value></mitigation>
-    <mitigation level="8"><value resource="cluster-0-max-clk">0:307200</value></mitigation>
+    <mitigation level="off"><value resource="cluster-0-max-clk">0</value></mitigation>
+    <mitigation level="1"><value resource="cluster-0-max-clk">1</value></mitigation>
+    <mitigation level="2"><value resource="cluster-0-max-clk">3</value></mitigation>
+    <mitigation level="3"><value resource="cluster-0-max-clk">6</value></mitigation>
+    <mitigation level="4"><value resource="cluster-0-max-clk">7</value></mitigation>
+    <mitigation level="5"><value resource="cluster-0-max-clk">9</value></mitigation>
+    <mitigation level="6"><value resource="cluster-0-max-clk">10</value></mitigation>
+    <mitigation level="7"><value resource="cluster-0-max-clk">14</value></mitigation>
+    <mitigation level="8"><value resource="cluster-0-max-clk">15</value></mitigation>
     </control>
 
     <!-- cluster 1 clocks -->
     <control name="cluster-1-clk">
-    <mitigation level="off"><value resource="cluster-1-max-clk">2:4294967295</value></mitigation>
-    <mitigation level="1"><value resource="cluster-1-max-clk">2:1478400</value></mitigation>
-    <mitigation level="2"><value resource="cluster-1-max-clk">2:1324800</value></mitigation>
-    <mitigation level="3"><value resource="cluster-1-max-clk">2:1113600</value></mitigation>
-    <mitigation level="4"><value resource="cluster-1-max-clk">2:1036800</value></mitigation>
-    <mitigation level="5"><value resource="cluster-1-max-clk">2:883200</value></mitigation>
-    <mitigation level="6"><value resource="cluster-1-max-clk">2:729600</value></mitigation>
-    <mitigation level="7"><value resource="cluster-1-max-clk">2:403200</value></mitigation>
-    <mitigation level="8"><value resource="cluster-1-max-clk">2:307200</value></mitigation>
+    <mitigation level="off"><value resource="cluster-1-max-clk">0</value></mitigation>
+    <mitigation level="1"><value resource="cluster-1-max-clk">9</value></mitigation>
+    <mitigation level="2"><value resource="cluster-1-max-clk">11</value></mitigation>
+    <mitigation level="3"><value resource="cluster-1-max-clk">14</value></mitigation>
+    <mitigation level="4"><value resource="cluster-1-max-clk">15</value></mitigation>
+    <mitigation level="5"><value resource="cluster-1-max-clk">17</value></mitigation>
+    <mitigation level="6"><value resource="cluster-1-max-clk">19</value></mitigation>
+    <mitigation level="7"><value resource="cluster-1-max-clk">23</value></mitigation>
+    <mitigation level="8"><value resource="cluster-1-max-clk">24</value></mitigation>
     </control>
 
     <!-- adreno clocks -->
